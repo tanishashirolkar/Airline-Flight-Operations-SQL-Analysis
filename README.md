@@ -50,8 +50,6 @@ The database is named `airline_case_study` and contains four tables:
 
 ### Database Tables
 
-![Database Tables](screenshots/01_database_tables.png)
-
 ## 4. Dataset Description
 
 The dataset contains **614 records across four tables**.
@@ -69,8 +67,6 @@ The dataset contains **614 records across four tables**.
 **Important:** This is a synthetic dataset created for SQL practice and business case study purposes. Airline, airport, and flight records should not be interpreted as real-world operational data.
 
 ### Record Count Verification
-
-![Record Count Verification](screenshots/02_record_count_verification.png)
 
 ## 5. Project Workflow
 
@@ -130,8 +126,6 @@ The main analysis is documented in `sql/04_airline_sql_analysis.sql`. The follow
 | Diverted | 10 | 1.74% |
 | **Total** | **575** | **100% (rounded)** |
 
-![Overall Flight Statistics](screenshots/04_overall_flight_statistics.png)
-
 #### Q2. Airline-wise Flight Volume
 
 Northwind Connect operated the highest number of flights (206), followed by Skylark Regional (152).
@@ -156,8 +150,6 @@ Average departure and arrival delays below are calculated for flights with `stat
 | Meridale Air | 64.44 | 63.19 |
 | Harbor Jet | 52.92 | 52.92 |
 
-![Airline-wise Performance](screenshots/05_airline_wise_performance.png)
-
 #### Q4. Flight Cancellation Analysis
 
 Bluecrest Airways recorded the highest cancellation percentage (9.09%). Northwind Connect recorded the lowest (2.91%).
@@ -179,15 +171,9 @@ Bluecrest Airways recorded the highest cancellation percentage (9.09%). Northwin
 | Crew | 5 |
 | Air traffic | 4 |
 
-![Airline Cancellation Analysis](screenshots/08_flight_cancellation_analysis.png)
-
-![Cancellation Reasons](screenshots/08b_cancellation_reasons.png)
-
 #### Q5. Route Performance Analysis
 
 The route-volume analysis identified **TPK–LYN (Route 23)** as the busiest route, with 30 flights. The query also displays route distance to support route comparisons.
-
-![Route-wise Analysis](screenshots/06_route_wise_delay_analysis.png)
 
 #### Q6. Airport Congestion Analysis
 
@@ -210,8 +196,6 @@ KVR recorded the highest congestion factor (1.45) and 118 departing flights in t
 | Weather | 11 |
 | Security | 3 |
 
-![Flight Delay Causes](screenshots/09_flight_delay_causes.png)
-
 #### Q8. Monthly Flight Performance
 
 | Month | Total Flights | On-time Flights | Delayed Flights | Cancelled Flights | Avg. Arrival Delay (min) |
@@ -219,8 +203,6 @@ KVR recorded the highest congestion factor (1.45) and 118 departing flights in t
 | January 2026 | 205 | 141 | 49 | 11 | 25.86 |
 | February 2026 | 179 | 121 | 46 | 9 | 28.08 |
 | March 2026 | 191 | 133 | 47 | 8 | 26.96 |
-
-![Monthly Flight Performance](screenshots/07_monthly_flight_performance.png)
 
 #### Q9. Airline Performance Ranking
 
@@ -233,8 +215,6 @@ Average arrival delay is calculated using available non-NULL arrival delay value
 | 3 | Bluecrest Airways | 27.93 |
 | 4 | Northwind Connect | 28.14 |
 | 5 | Skylark Regional | 38.33 |
-
-![Airline Performance Ranking](screenshots/10_airline_performance_ranking.png)
 
 #### Q10. Routes with Above-average Delays
 
@@ -263,8 +243,6 @@ The query compares each route's average arrival delay with the overall average a
 | Meridale Air | KVR–ASC | 18.46 |
 | Harbor Jet | ASC–KVR | 14.95 |
 
-![Worst Route per Airline](screenshots/11_worst_route_per_airline.png)
-
 #### Q12. Final Airline Performance Summary
 
 | Airline | Total Flights | On-time Flights | On-time % | Avg. Arrival Delay (min) |
@@ -274,8 +252,6 @@ The query compares each route's average arrival delay with the overall average a
 | Northwind Connect | 206 | 146 | 70.87% | 102.53 |
 | Bluecrest Airways | 66 | 43 | 65.15% | 98.50 |
 | Skylark Regional | 152 | 95 | 62.50% | 114.09 |
-
-![Final Airline Performance Summary](screenshots/12_final_airline_performance_summary.png)
 
 ## 6. Key Business Insights
 
