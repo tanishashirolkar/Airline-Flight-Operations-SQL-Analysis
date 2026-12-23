@@ -48,9 +48,6 @@ The database is named `airline_case_study` and contains four tables:
 - `flights.route_id` references `routes.id`.
 - `routes.origin` and `routes.destination` are matched with `airports.code` for airport analysis.
 
-### Database Tables
-
-
 ## 4. Dataset Description
 
 The dataset contains **614 records across four tables**.
@@ -66,9 +63,6 @@ The dataset contains **614 records across four tables**.
 **Dataset period:** January 2026 – March 2026
 
 **Important:** This is a synthetic dataset created for SQL practice and business case study purposes. Airline, airport, and flight records should not be interpreted as real-world operational data.
-
-### Record Count Verification
-
 
 ## 5. Project Workflow
 
@@ -161,7 +155,7 @@ The route-volume analysis identified **TPK–LYN (Route 23)** as the busiest rou
 The airport congestion query compares airport congestion factors with the number of departing flights and average departure delay.
 
 
-KVR recorded the highest congestion factor (1.45) and 118 departing flights in the query results. The table above shows only the values confirmed in the reviewed results.
+KVR recorded the highest congestion factor (1.45) and 118 departing flights in the query results. The result table below presents the confirmed airport congestion and departure performance values.
 
 ![Q6. Airport Congestion Analysis](result_tables/06_airport_congestion.png)
 
@@ -219,11 +213,16 @@ These findings describe the synthetic dataset and should not be generalized to r
 Airline_Flight_Operations_SQL_Project/
 │
 ├── README.md
-├── dataset/
-│   ├── raw/
-│   └── processed/
+│
 ├── Documentation/
+│   ├── Project_Documentation.md
+│   └── Business_Questions_and_Insights.md
+│
 ├── PowerBi_Dashboard/
+│
+├── Raw dataset/
+│   └── airline_dataset_mysql.sql
+│
 ├── result_tables/
 │   ├── 01_overall_flight_statistics.png
 │   ├── 02_airline_flight_volume.png
@@ -238,14 +237,16 @@ Airline_Flight_Operations_SQL_Project/
 │   ├── 10_above_average_routes.png
 │   ├── 11_worst_route_per_airline.png
 │   └── 12_final_airline_summary.png
+│
+├── screenshots/
+│   └── Original SQL query result screenshots
+│
 └── sql/
     ├── 01_create_database.sql
     ├── 02_import_dataset.sql
     ├── 03_data_cleaning.sql
-    ├── 04_airline_sql_analysis.sql
-    └── airline_dataset_mysql.sql
+    └── 04_airline_sql_analysis.sql
 ```
-
 ## 8. Project Outcome
 
 This project demonstrates the use of SQL to validate a relational dataset and answer business questions about airline flight operations. It applies joins, aggregate functions, conditional logic, subqueries, CTEs, and window functions to analyze flight status, airline performance, delays, cancellations, routes, and monthly trends.
