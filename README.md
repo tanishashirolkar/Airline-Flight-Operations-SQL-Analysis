@@ -50,7 +50,6 @@ The database is named `airline_case_study` and contains four tables:
 
 ### Database Tables
 
-![Database Tables](screenshots/01_database_tables.png)
 
 ## 4. Dataset Description
 
@@ -70,7 +69,6 @@ The dataset contains **614 records across four tables**.
 
 ### Record Count Verification
 
-![Record Count Verification](screenshots/02_record_count_verification.png)
 
 ## 5. Project Workflow
 
@@ -122,164 +120,84 @@ The main analysis is documented in `sql/04_airline_sql_analysis.sql`. The follow
 
 #### Q1. Overall Flight Statistics
 
-| Flight Status | Flights | Percentage |
-|---|---:|---:|
-| On-time | 395 | 68.70% |
-| Delayed | 142 | 24.70% |
-| Cancelled | 28 | 4.87% |
-| Diverted | 10 | 1.74% |
-| **Total** | **575** | **100% (rounded)** |
 
-![Overall Flight Statistics](screenshots/04_overall_flight_statistics.png)
+![Q1. Overall Flight Statistics](result_tables/01_overall_flight_statistics.png)
 
 #### Q2. Airline-wise Flight Volume
 
 Northwind Connect operated the highest number of flights (206), followed by Skylark Regional (152).
 
-| Airline | Total Flights |
-|---|---:|
-| Northwind Connect | 206 |
-| Skylark Regional | 152 |
-| Harbor Jet | 77 |
-| Meridale Air | 74 |
-| Bluecrest Airways | 66 |
+
+![Q2. Airline-wise Flight Volume](result_tables/02_airline_flight_volume.png)
 
 #### Q3. Airline-wise Delay Analysis
 
 Average departure and arrival delays below are calculated for flights with `status = 'delayed'`.
 
-| Airline | Avg. Departure Delay (min) | Avg. Arrival Delay (min) |
-|---|---:|---:|
-| Skylark Regional | 115.70 | 114.09 |
-| Northwind Connect | 103.55 | 102.53 |
-| Bluecrest Airways | 99.69 | 98.50 |
-| Meridale Air | 64.44 | 63.19 |
-| Harbor Jet | 52.92 | 52.92 |
 
-![Airline-wise Performance](screenshots/05_airline_wise_performance.png)
+![Q3. Airline-wise Delay Analysis](result_tables/03_airline_delay_analysis.png)
 
 #### Q4. Flight Cancellation Analysis
 
 Bluecrest Airways recorded the highest cancellation percentage (9.09%). Northwind Connect recorded the lowest (2.91%).
 
-| Airline | Total Flights | Cancelled Flights | Cancellation % |
-|---|---:|---:|---:|
-| Bluecrest Airways | 66 | 6 | 9.09% |
-| Meridale Air | 74 | 4 | 5.41% |
-| Skylark Regional | 152 | 8 | 5.26% |
-| Harbor Jet | 77 | 4 | 5.19% |
-| Northwind Connect | 206 | 6 | 2.91% |
 
 **Most common cancellation reasons**
 
-| Cancellation Reason | Cancellations |
-|---|---:|
-| Weather | 11 |
-| Maintenance | 8 |
-| Crew | 5 |
-| Air traffic | 4 |
 
-![Airline Cancellation Analysis](screenshots/08_flight_cancellation_analysis.png)
+![Q4. Flight Cancellation Analysis](result_tables/04_cancellation_analysis.png)
 
-![Cancellation Reasons](screenshots/08b_cancellation_reasons.png)
+
+![Cancellation Reasons](result_tables/04b_cancellation_reasons.png)
 
 #### Q5. Route Performance Analysis
 
-The route analysis compares flight volume across routes and includes route distance. The highest-volume route identified in the query results was:
+The route-volume analysis identified **TPK–LYN (Route 23)** as the busiest route, with 30 flights.
 
-| Route ID | Origin | Destination | Total Flights |
-|---:|---|---|---:|
-| 23 | TPK | LYN | 30 |
-
-**Key finding:** TPK–LYN (Route 23) was the busiest route, with 30 flights.
+![Q5. Route Performance Analysis](result_tables/05_route_performance.png)
 
 #### Q6. Airport Congestion Analysis
 
 The airport congestion query compares airport congestion factors with the number of departing flights and average departure delay.
 
-| Airport Code | Congestion Factor | Departing Flights |
-|---|---:|---:|
-| KVR | 1.45 | 118 |
-| BRQ | — | 99 |
 
 KVR recorded the highest congestion factor (1.45) and 118 departing flights in the query results. The table above shows only the values confirmed in the reviewed results.
 
+![Q6. Airport Congestion Analysis](result_tables/06_airport_congestion.png)
+
 #### Q7. Flight Delay Causes
 
-| Delay Cause | Delayed Flights |
-|---|---:|
-| Carrier | 51 |
-| Late aircraft | 47 |
-| Air traffic | 30 |
-| Weather | 11 |
-| Security | 3 |
 
-![Flight Delay Causes](screenshots/09_flight_delay_causes.png)
+![Q7. Flight Delay Causes](result_tables/07_delay_causes.png)
 
 #### Q8. Monthly Flight Performance
 
-| Month | Total Flights | On-time Flights | Delayed Flights | Cancelled Flights | Avg. Arrival Delay (min) |
-|---|---:|---:|---:|---:|---:|
-| January 2026 | 205 | 141 | 49 | 11 | 25.86 |
-| February 2026 | 179 | 121 | 46 | 9 | 28.08 |
-| March 2026 | 191 | 133 | 47 | 8 | 26.96 |
 
-![Monthly Flight Performance](screenshots/07_monthly_flight_performance.png)
+![Q8. Monthly Flight Performance](result_tables/08_monthly_performance.png)
 
 #### Q9. Airline Performance Ranking
 
 Average arrival delay is calculated using available non-NULL arrival delay values. Lower average delay indicates better performance in this ranking.
 
-| Rank | Airline | Avg. Arrival Delay (min) |
-|---:|---|---:|
-| 1 | Harbor Jet | 10.48 |
-| 2 | Meridale Air | 16.16 |
-| 3 | Bluecrest Airways | 27.93 |
-| 4 | Northwind Connect | 28.14 |
-| 5 | Skylark Regional | 38.33 |
 
-![Airline Performance Ranking](screenshots/10_airline_performance_ranking.png)
+![Q9. Airline Performance Ranking](result_tables/09_airline_delay_ranking.png)
 
 #### Q10. Routes with Above-average Delays
 
 The query compares each route's average arrival delay with the overall average arrival delay and returns routes above that benchmark.
 
-| Route ID | Origin | Destination | Average Arrival Delay (min) |
-|---:|---|---|---:|
-| 19 | BRQ | SLW | 58.75 |
-| 5 | KVR | DNH | 56.93 |
-| 20 | SLW | BRQ | 51.12 |
-| 17 | KVR | OKM | 49.32 |
-| 2 | BRQ | KVR | 44.04 |
-| 7 | BRQ | MRV | 36.06 |
-| 13 | SLW | FWD | 35.72 |
-| 1 | KVR | BRQ | 32.60 |
-| 3 | KVR | SLW | 30.47 |
-| 14 | FWD | SLW | 28.52 |
+
+![Q10. Routes with Above-average Delays](result_tables/10_above_average_routes.png)
 
 #### Q11. Worst-performing Route per Airline
 
-| Airline | Route | Avg. Arrival Delay (min) |
-|---|---|---:|
-| Northwind Connect | BRQ–SLW | 58.75 |
-| Skylark Regional | KVR–DNH | 56.93 |
-| Bluecrest Airways | KVR–BRQ | 32.60 |
-| Meridale Air | KVR–ASC | 18.46 |
-| Harbor Jet | ASC–KVR | 14.95 |
 
-![Worst Route per Airline](screenshots/11_worst_route_per_airline.png)
+![Q11. Worst-performing Route per Airline](result_tables/11_worst_route_per_airline.png)
 
 #### Q12. Final Airline Performance Summary
 
-| Airline | Total Flights | On-time Flights | On-time % | Avg. Arrival Delay (min) |
-|---|---:|---:|---:|---:|
-| Harbor Jet | 77 | 58 | 75.32% | 52.92 |
-| Meridale Air | 74 | 53 | 71.62% | 63.19 |
-| Northwind Connect | 206 | 146 | 70.87% | 102.53 |
-| Bluecrest Airways | 66 | 43 | 65.15% | 98.50 |
-| Skylark Regional | 152 | 95 | 62.50% | 114.09 |
 
-![Final Airline Performance Summary](screenshots/12_final_airline_performance_summary.png)
+![Q12. Final Airline Performance Summary](result_tables/12_final_airline_summary.png)
 
 ## 6. Key Business Insights
 
@@ -306,20 +224,20 @@ Airline_Flight_Operations_SQL_Project/
 │   └── processed/
 ├── Documentation/
 ├── PowerBi_Dashboard/
-├── screenshots/
-│   ├── 01_database_tables.png
-│   ├── 02_record_count_verification.png
-│   ├── 03_flight_status_distribution.png
-│   ├── 04_overall_flight_statistics.png
-│   ├── 05_airline_wise_performance.png
-│   ├── 06_route_wise_delay_analysis.png
-│   ├── 07_monthly_flight_performance.png
-│   ├── 08_flight_cancellation_analysis.png
-│   ├── 08b_cancellation_reasons.png
-│   ├── 09_flight_delay_causes.png
-│   ├── 10_airline_performance_ranking.png
+├── result_tables/
+│   ├── 01_overall_flight_statistics.png
+│   ├── 02_airline_flight_volume.png
+│   ├── 03_airline_delay_analysis.png
+│   ├── 04_cancellation_analysis.png
+│   ├── 04b_cancellation_reasons.png
+│   ├── 05_route_performance.png
+│   ├── 06_airport_congestion.png
+│   ├── 07_delay_causes.png
+│   ├── 08_monthly_performance.png
+│   ├── 09_airline_delay_ranking.png
+│   ├── 10_above_average_routes.png
 │   ├── 11_worst_route_per_airline.png
-│   └── 12_final_airline_performance_summary.png
+│   └── 12_final_airline_summary.png
 └── sql/
     ├── 01_create_database.sql
     ├── 02_import_dataset.sql
