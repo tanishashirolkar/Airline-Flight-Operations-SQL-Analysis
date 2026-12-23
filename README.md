@@ -136,10 +136,11 @@ Average departure and arrival delays below are calculated for flights with `stat
 Bluecrest Airways recorded the highest cancellation percentage (9.09%). Northwind Connect recorded the lowest (2.91%).
 
 
-**Most common cancellation reasons**
-
-
 ![Q4. Flight Cancellation Analysis](result_tables/04_cancellation_analysis.png)
+
+
+
+ **Most common cancellation reasons**
 
 
 ![Cancellation Reasons](result_tables/04b_cancellation_reasons.png)
